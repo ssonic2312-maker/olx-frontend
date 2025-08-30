@@ -1,0 +1,30 @@
+// App.js
+import React, { useEffect, useState } from 'react';
+
+function App() {
+  const [listings, setListings] = useState([]);
+
+  useEffect(() => {
+    fetch('http://localhost:5000/listings')
+      .then(res => res.json())
+      .then(data => setListings(data));
+  }, []);
+
+  return (
+    <div>
+      <h1>OLX-like Listings</h1>
+      <ul>
+        {listings.map(item => (
+          <li key={item.id}>
+            <h3>{item.title}</h3>
+            <p>Price: ₹{item.price}</p>
+            <p>Location: {item.location}</p>
+            <p>Date: {item.date}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
